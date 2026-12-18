@@ -1,5 +1,5 @@
 {
- "_nota": "Estado IQF por RUC. Viene de la columna IQF del listado MINEM de REINFO de Beneficio del 29-Mar-2026. Las entradas que se agreguen a mano desde la consulta SUNAT llevan fuente \"Consulta SUNAT\". estado: INSCRITO | NO_INSCRITO. fecha: YYYY-MM-DD. Sin entrada = Sin consultar.",
+ "_nota": "Estado IQF por RUC. Viene de la columna IQF del listado MINEM de REINFO de Beneficio del 29-Mar-2026. estado: INSCRITO | NO_INSCRITO. fecha: YYYY-MM-DD. Sin entrada = Sin consultar.",
  "plantas": {
   "20364372788": {
    "estado": "NO_INSCRITO",
@@ -52,11 +52,6 @@
    "fuente": "Listado MINEM REINFO de Beneficio 29-Mar-2026"
   },
   "20539413385": {
-   "estado": "INSCRITO",
-   "fecha": "2026-03-29",
-   "fuente": "Listado MINEM REINFO de Beneficio 29-Mar-2026"
-  },
-  "20517072576": {
    "estado": "INSCRITO",
    "fecha": "2026-03-29",
    "fuente": "Listado MINEM REINFO de Beneficio 29-Mar-2026"
@@ -246,11 +241,6 @@
    "fecha": "2026-03-29",
    "fuente": "Listado MINEM REINFO de Beneficio 29-Mar-2026"
   },
-  "20480965818": {
-   "estado": "NO_INSCRITO",
-   "fecha": "2026-03-29",
-   "fuente": "Listado MINEM REINFO de Beneficio 29-Mar-2026"
-  },
   "20405410801": {
    "estado": "INSCRITO",
    "fecha": "2026-03-29",
@@ -337,6 +327,11 @@
    "fuente": "Listado MINEM REINFO de Beneficio 29-Mar-2026"
   },
   "20605819061": {
+   "estado": "INSCRITO",
+   "fecha": "2026-03-29",
+   "fuente": "Listado MINEM REINFO de Beneficio 29-Mar-2026"
+  },
+  "10249821387": {
    "estado": "INSCRITO",
    "fecha": "2026-03-29",
    "fuente": "Listado MINEM REINFO de Beneficio 29-Mar-2026"
@@ -807,6 +802,11 @@
    "fuente": "Listado MINEM REINFO de Beneficio 29-Mar-2026"
   },
   "10015233601": {
+   "estado": "INSCRITO",
+   "fecha": "2026-03-29",
+   "fuente": "Listado MINEM REINFO de Beneficio 29-Mar-2026"
+  },
+  "10419796366": {
    "estado": "INSCRITO",
    "fecha": "2026-03-29",
    "fuente": "Listado MINEM REINFO de Beneficio 29-Mar-2026"
@@ -1332,11 +1332,6 @@
    "fuente": "Listado MINEM REINFO de Beneficio 29-Mar-2026"
   },
   "20605398856": {
-   "estado": "INSCRITO",
-   "fecha": "2026-03-29",
-   "fuente": "Listado MINEM REINFO de Beneficio 29-Mar-2026"
-  },
-  "10249821387": {
    "estado": "INSCRITO",
    "fecha": "2026-03-29",
    "fuente": "Listado MINEM REINFO de Beneficio 29-Mar-2026"
@@ -2817,6 +2812,11 @@
    "fuente": "Listado MINEM REINFO de Beneficio 29-Mar-2026"
   },
   "10438076064": {
+   "estado": "INSCRITO",
+   "fecha": "2026-03-29",
+   "fuente": "Listado MINEM REINFO de Beneficio 29-Mar-2026"
+  },
+  "10416648811": {
    "estado": "INSCRITO",
    "fecha": "2026-03-29",
    "fuente": "Listado MINEM REINFO de Beneficio 29-Mar-2026"
@@ -4356,11 +4356,6 @@
    "fecha": "2026-03-29",
    "fuente": "Listado MINEM REINFO de Beneficio 29-Mar-2026"
   },
-  "10416648811": {
-   "estado": "INSCRITO",
-   "fecha": "2026-03-29",
-   "fuente": "Listado MINEM REINFO de Beneficio 29-Mar-2026"
-  },
   "20602486860": {
    "estado": "INSCRITO",
    "fecha": "2026-03-29",
@@ -5643,11 +5638,6 @@
   },
   "20602800424": {
    "estado": "NO_INSCRITO",
-   "fecha": "2026-03-29",
-   "fuente": "Listado MINEM REINFO de Beneficio 29-Mar-2026"
-  },
-  "10419796366": {
-   "estado": "INSCRITO",
    "fecha": "2026-03-29",
    "fuente": "Listado MINEM REINFO de Beneficio 29-Mar-2026"
   },
