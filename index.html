@@ -40,6 +40,8 @@ html,body{height:100%;overflow:hidden;background:var(--cream);color:var(--text);
 .fscroll{overflow-y:auto;padding:12px;flex:1;}.fg{margin-bottom:11px;}
 .fgt{font-size:9px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:5px;}
 .chips{display:flex;flex-wrap:wrap;gap:4px;}
+.zchk{display:flex;align-items:center;gap:3px;font-size:10px;font-weight:700;color:var(--muted);cursor:pointer;}
+.zcred{position:absolute;right:6px;bottom:4px;z-index:900;background:rgba(255,255,255,.8);color:var(--muted);font-size:9px;padding:1px 5px;border-radius:3px;pointer-events:none;display:none;}
 .chip{padding:3px 8px;border-radius:3px;font-size:10px;font-weight:600;cursor:pointer;border:1px solid var(--border2);color:var(--muted);background:var(--cream);transition:all .15s;display:flex;align-items:center;}
 .chip:hover{border-color:var(--navy);color:var(--text);}.chip.active{background:var(--navy);color:var(--gold-lt);border-color:var(--navy);}
 .swrap{position:relative;margin-bottom:6px;}
@@ -98,7 +100,21 @@ table.mt tr:hover td{background:var(--cream);cursor:pointer;}
 .pi-bg{padding:2px 7px;border-radius:3px;font-size:9px;font-weight:700;}
 .bg-ok{background:rgba(26,122,64,.1);color:#1a7a40}.bg-no{background:rgba(107,127,150,.1);color:#6b7f96}
 .bg-obs{background:rgba(200,122,0,.1);color:#c87a00}.bg-dev{background:rgba(180,30,30,.1);color:#b41e1e}.bg-pen{background:rgba(26,79,156,.1);color:#1a4f9c}
-::-webkit-scrollbar{width:4px;height:4px;}::-webkit-scrollbar-track{background:var(--cream);}::-webkit-scrollbar-thumb{background:var(--cream2);border-radius:2px;}</style></head><body><div class="app"><div class="topbar"><div class="ti">⛏</div><div><div class="tt">REINFO · Plantas de Beneficio</div><div class="ts">Formalización Minera · Perú · MINEM · Corte 29/03/2026 · Catastro Minero May 2024</div></div><div class="tr"><span class="badge bg" id="badge-count">2,518 registros</span><span class="badge bo">Mar 2026</span></div></div><div class="body"><div class="sidebar"><div class="tabs"><div class="tab active" data-idx="0">Estadísticas</div><div class="tab" data-idx="1">Filtros</div><div class="tab" data-idx="2">Lista</div></div><div class="tp active" id="tp-0"><div class="scroll"><div class="kg kg3"><div class="kpi k0"><div class="kl">Total</div><div class="kv" id="s-total">0</div><div class="ks">plantas</div></div><div class="kpi k1"><div class="kl">Evaluación</div><div class="kv" id="s-eval">0</div><div class="ks">IGAFOM</div></div><div class="kpi k2"><div class="kl">Aprobadas</div><div class="kv" id="s-apro">0</div><div class="ks">IGAFOM ok</div></div></div><div class="kg kg3"><div class="kpi k3"><div class="kl">Deptos.</div><div class="kv" id="s-dept">0</div><div class="ks">activos</div></div><div class="kpi k4"><div class="kl">Natural</div><div class="kv" id="s-nat">0</div><div class="ks">titulares</div></div><div class="kpi k5"><div class="kl">Jurídica</div><div class="kv" id="s-jur">0</div><div class="ks">titulares</div></div></div><div class="kg kg3"><div class="kpi k6"><div class="kl">ANA</div><div class="kv" id="s-ana">0</div><div class="ks">aprobados</div></div><div class="kpi k7"><div class="kl">SERFOR</div><div class="kv" id="s-serfor">0</div><div class="ks">aprobados</div></div><div class="kpi k8"><div class="kl">SERNANP</div><div class="kv" id="s-sernanp">0</div><div class="ks">aprobados</div></div></div><div class="sec">Por departamento</div><div class="blist" id="dept-bars"></div><div class="sec">Departamentos · top 8</div><canvas id="chart1" style="width:100%;height:110px;display:block;"></canvas><div class="sec">IGAFOM · Tipo persona</div><canvas id="chart2" style="width:100%;height:80px;display:block;"></canvas></div></div><div class="tp" id="tp-1"><div class="fscroll"><div class="swrap"><span class="sico">🔍</span><input type="text" id="srch" placeholder="RUC, titular, distrito, departamento…" oninput="applyAll()"></div><div class="srch-hint">📌 RUC exacto (11 dígitos) = búsqueda instantánea</div><div class="fg"><div class="fgt">Estado IGAFOM</div><div class="chips" id="ch-igafom"></div></div><div class="fg"><div class="fgt">Departamento</div><div class="chips" id="ch-depto"></div></div><div class="fg"><div class="fgt">Tipo de persona</div><div class="chips" id="ch-tipo"></div></div><div class="fg"><div class="fgt">Padrón SSCO</div><div class="chips" id="ch-ssco"></div></div><div class="fg"><div class="fgt">Estado IQF</div><div class="chips" id="ch-iqf"></div></div><div class="fg"><div class="fgt">Macro región</div><div class="chips" id="ch-macro"></div></div><button class="cbtn" onclick="clearAll()">✕ Limpiar filtros</button></div></div><div class="tp" id="tp-2"><div class="pgbar" style="border-top:none;border-bottom:1px solid var(--border2);"><span id="list-count">0 registros</span><button class="print-btn" onclick="printResults()" title="Imprimir o exportar PDF">🖨 Imprimir / PDF</button></div><div class="mtwrap"><table class="mt"><thead><tr><th>RUC</th><th>Titular</th><th>Ubicación</th><th>IGAFOM</th><th>Tipo</th><th>SSCO</th><th>IQF</th></tr></thead><tbody id="list-body"></tbody></table></div><div class="pgbar"><span id="pg-info">Pág 1/1</span><div style="display:flex;gap:3px;" id="pg-btns"></div></div></div></div><div class="maparea"><div class="mapctrl"><span class="clbl">BASE:</span><button class="mlb active" id="ly-sat" onclick="setLyr('sat',this)">Satélite</button><button class="mlb" id="ly-osm" onclick="setLyr('osm',this)">Estándar</button><button class="mlb" id="ly-topo" onclick="setLyr('topo',this)">Topográfico</button><div class="csep"></div><span class="clbl">CAPAS:</span><button class="mlb" id="btn-cat" onclick="toggleCatastro(this)">Catastro</button><div class="csep"></div><span class="clbl">COLOR:</span><button class="cm-btn active" onclick="setColorMode('igafom',this)">IGAFOM</button><button class="cm-btn" onclick="setColorMode('tipo',this)">Persona</button><button class="cm-btn" onclick="setColorMode('iqf',this)">IQF</button><button class="cm-btn" onclick="setColorMode('ssco',this)">SSCO</button><div class="legend" id="map-legend"><div class="li"><div class="ld" style="background:#c87a00;"></div>Evaluación</div><div class="li"><div class="ld" style="background:#1a7a40;"></div>Aprobado</div><div class="li"><div class="ld" style="background:#1a4f9c;"></div>Presentado</div><div class="li"><div class="ld" style="background:#6b7f96;"></div>Sin estado</div><div class="li"><div class="ld" style="background:#fff;border:2px solid #c0392b;"></div>Aro rojo: en SSCO</div></div></div><div id="map"><div id="loading-overlay"><div class="spin"></div><p>Cargando…</p></div><div class="zhint" id="zhint">🔍 Zoom 13+ para etiquetas</div><div class="cstatus" id="cstatus"></div></div></div></div></div><script>(function(G){
+@media(max-width:1000px){.mapctrl{flex-wrap:nowrap;overflow-x:auto;}.mapctrl>*{flex-shrink:0;white-space:nowrap;}.legend{flex-wrap:nowrap;}}
+@media(max-width:700px){.body{grid-template-columns:1fr;grid-template-rows:55% 45%;}.maparea{order:-1;}}
+::-webkit-scrollbar{width:4px;height:4px;}::-webkit-scrollbar-track{background:var(--cream);}::-webkit-scrollbar-thumb{background:var(--cream2);border-radius:2px;}</style></head><body><div class="app"><div class="topbar"><div class="ti">⛏</div><div><div class="tt">REINFO · Plantas de Beneficio</div><div class="ts">Formalización Minera · Perú · MINEM · Corte 29/03/2026 · Catastro Minero May 2024</div></div><div class="tr"><span class="badge bg" id="badge-count">2,518 registros</span><span class="badge bo">Mar 2026</span></div></div><div class="body"><div class="sidebar"><div class="tabs"><div class="tab active" data-idx="0">Estadísticas</div><div class="tab" data-idx="1">Filtros</div><div class="tab" data-idx="2">Lista</div></div><div class="tp active" id="tp-0"><div class="scroll"><div class="kg kg3"><div class="kpi k0"><div class="kl">Total</div><div class="kv" id="s-total">0</div><div class="ks">plantas</div></div><div class="kpi k1"><div class="kl">Evaluación</div><div class="kv" id="s-eval">0</div><div class="ks">IGAFOM</div></div><div class="kpi k2"><div class="kl">Aprobadas</div><div class="kv" id="s-apro">0</div><div class="ks">IGAFOM ok</div></div></div><div class="kg kg3"><div class="kpi k3"><div class="kl">Deptos.</div><div class="kv" id="s-dept">0</div><div class="ks">activos</div></div><div class="kpi k4"><div class="kl">Natural</div><div class="kv" id="s-nat">0</div><div class="ks">titulares</div></div><div class="kpi k5"><div class="kl">Jurídica</div><div class="kv" id="s-jur">0</div><div class="ks">titulares</div></div></div><div class="kg kg3"><div class="kpi k6"><div class="kl">ANA</div><div class="kv" id="s-ana">0</div><div class="ks">aprobados</div></div><div class="kpi k7"><div class="kl">SERFOR</div><div class="kv" id="s-serfor">0</div><div class="ks">aprobados</div></div><div class="kpi k8"><div class="kl">SERNANP</div><div class="kv" id="s-sernanp">0</div><div class="ks">aprobados</div></div></div><div class="sec">Por departamento</div><div class="blist" id="dept-bars"></div><div class="sec">Departamentos · top 8</div><canvas id="chart1" style="width:100%;height:110px;display:block;"></canvas><div class="sec">IGAFOM · Tipo persona</div><canvas id="chart2" style="width:100%;height:80px;display:block;"></canvas></div></div><div class="tp" id="tp-1"><div class="fscroll"><div class="swrap"><span class="sico">🔍</span><input type="text" id="srch" placeholder="RUC, titular, distrito, departamento…" oninput="applyAll()"></div><div class="srch-hint">📌 RUC exacto (11 dígitos) = búsqueda instantánea</div><div class="fg"><div class="fgt">Estado IGAFOM</div><div class="chips" id="ch-igafom"></div></div><div class="fg"><div class="fgt">Departamento</div><div class="chips" id="ch-depto"></div></div><div class="fg"><div class="fgt">Tipo de persona</div><div class="chips" id="ch-tipo"></div></div><div class="fg"><div class="fgt">Padrón SSCO</div><div class="chips" id="ch-ssco"></div></div><div class="fg"><div class="fgt">Estado IQF</div><div class="chips" id="ch-iqf"></div></div><div class="fg"><div class="fgt">Zona sensible</div>
+<div class="chips" id="ch-zona"></div>
+<div class="srch-hint" style="margin:5px 0 0;">Referencial: usa las coordenadas del REINFO. No confirma si una zona es rural: eso lo define la zonificación municipal. Muchos polígonos urbanos figuran como 'posible zona urbana'.</div>
+</div>
+<div class="fg">
+<div class="fgt">Macro región</div><div class="chips" id="ch-macro"></div></div><button class="cbtn" onclick="clearAll()">✕ Limpiar filtros</button></div></div><div class="tp" id="tp-2"><div class="pgbar" style="border-top:none;border-bottom:1px solid var(--border2);"><span id="list-count">0 registros</span><button class="print-btn" onclick="printResults()" title="Imprimir o exportar PDF">🖨 Imprimir / PDF</button></div><div class="mtwrap"><table class="mt"><thead><tr><th>RUC</th><th>Titular</th><th>Ubicación</th><th>IGAFOM</th><th>Tipo</th><th>SSCO</th><th>IQF</th></tr></thead><tbody id="list-body"></tbody></table></div><div class="pgbar"><span id="pg-info">Pág 1/1</span><div style="display:flex;gap:3px;" id="pg-btns"></div></div></div></div><div class="maparea"><div class="mapctrl"><span class="clbl">BASE:</span><button class="mlb active" id="ly-sat" onclick="setLyr('sat',this)">Satélite</button><button class="mlb" id="ly-osm" onclick="setLyr('osm',this)">Estándar</button><button class="mlb" id="ly-topo" onclick="setLyr('topo',this)">Topográfico</button><div class="csep"></div><span class="clbl">CAPAS:</span><button class="mlb" id="btn-cat" onclick="toggleCatastro(this)">Catastro</button>
+<span class="clbl">ZONAS</span>
+<label class="zchk"><input type="checkbox" class="zcapa" value="1" onchange="toggleZonas()">Arqueológicas</label>
+<label class="zchk"><input type="checkbox" class="zcapa" value="10,11" onchange="toggleZonas()">Áreas naturales protegidas + amortiguamiento</label>
+<label class="zchk"><input type="checkbox" class="zcapa" value="16" onchange="toggleZonas()">Ecosistemas frágiles</label>
+<label class="zchk"><input type="checkbox" class="zcapa" value="6" onchange="toggleZonas()">Urbanas y expansión</label><div class="csep"></div><span class="clbl">COLOR:</span><button class="cm-btn active" onclick="setColorMode('igafom',this)">IGAFOM</button><button class="cm-btn" onclick="setColorMode('tipo',this)">Persona</button><button class="cm-btn" onclick="setColorMode('iqf',this)">IQF</button><button class="cm-btn" onclick="setColorMode('ssco',this)">SSCO</button><div class="legend" id="map-legend"><div class="li"><div class="ld" style="background:#c87a00;"></div>Evaluación</div><div class="li"><div class="ld" style="background:#1a7a40;"></div>Aprobado</div><div class="li"><div class="ld" style="background:#1a4f9c;"></div>Presentado</div><div class="li"><div class="ld" style="background:#6b7f96;"></div>Sin estado</div><div class="li"><div class="ld" style="background:#fff;border:2px solid #c0392b;"></div>Aro rojo: en SSCO</div></div></div><div id="map"><div id="loading-overlay"><div class="spin"></div><p>Cargando…</p></div><div class="zhint" id="zhint">🔍 Zoom 13+ para etiquetas</div><div class="cstatus" id="zstatus" style="top:44px;"></div>
+<div class="zcred" id="zcred">Zonas: INGEMMET (GEOCATMIN)</div>
+<div class="cstatus" id="cstatus"></div></div></div></div></div><script>(function(G){
 var PI=Math.PI,fl=Math.floor,ce=Math.ceil,mn=Math.min,mx=Math.max,
     pw=Math.pow,ab=Math.abs,sq=Math.sqrt,ex=Math.exp,co=Math.cos,ta=Math.tan,at=Math.atan,lg=Math.log;
 
@@ -233,7 +249,7 @@ Map.prototype._spop=function(m,p){
   var pw2=d.offsetWidth||280,ph2=d.offsetHeight||200;
   var x=p.x-pw2/2,y=p.y-ph2-14;
   if(x<4)x=4;if(x+pw2>this._w-4)x=this._w-pw2-4;
-  if(y<4)y=p.y+14;
+  if(y<4)y=mx(4,mn(p.y+14,this._h-ph2-4));
   d.style.left=x+'px';d.style.top=y+'px';
 };
 Map.prototype._hov=function(e){
@@ -547,7 +563,7 @@ var PCLS=['pill-a','pill-e','pill-p','pill-n'];
 
 var TZ=13, lmap, ch1, ch2, curLyr='sat', catLayer=null, colorMode='igafom';
 var ALL=[], filtered=[], page=1, PER=50;
-var F={depto:[],igafom:[],tipo:[],macro:[],iqf:[],ssco:[]};
+var F={depto:[],igafom:[],tipo:[],macro:[],iqf:[],ssco:[],zona:[]};
 /* IQF: estado por RUC, llenado a mano en iqf.json (SUNAT tiene CAPTCHA; el sitio nunca la consulta) */
 var IQF={}, IQFCOL={'Inscrito':'#1a7a40','No inscrito':'#c0392b','Sin consultar':'#6b7f96'};
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';';});}
@@ -563,6 +579,35 @@ function sscoOf(r){
   if(!/^\d{11}$/.test(r[0])) return ['Sin RUC',null];
   return Object.prototype.hasOwnProperty.call(SSCO.sujetos,r[0])?['En SSCO',SSCO.sujetos[r[0]]]:['No figura',null];
 }
+/* Zonas sensibles: cruce por coordenada en zonas.json (null = no cargó o coordenada no evaluada) */
+var ZONAS=null;
+var ZTIPO={arqueologica:['Arqueológica','Arqueológica'],anp:['Área natural protegida','Área natural protegida'],
+  amortiguamiento:['Amortiguamiento','Amortiguamiento'],fragil:['Ecosistema frágil','Ecosistema frágil'],urbana:['Urbana o expansión','Urbana o expansión'],
+  propuesta:['Otras zonas','Propuesta de ANP'],riesgo:['Otras zonas','Riesgo no mitigable'],faja:['Otras zonas','Faja marginal']};
+var SIN_ZONA='Sin superposición detectada';
+var ZCHIPS={'Arqueológica':'#8e5a2a','Área natural protegida':'#7b3fbf','Amortiguamiento':'#b07cc6','Ecosistema frágil':'#0e7490','Urbana o expansión':'#c87a00','Otras zonas':'#1a4f9c'};
+ZCHIPS[SIN_ZONA]='#6b7f96';
+function zonasDe(r){
+  var k=r[13].toFixed(5)+','+r[14].toFixed(5);
+  return ZONAS&&Object.prototype.hasOwnProperty.call(ZONAS.puntos,k)?ZONAS.puntos[k]:null;
+}
+function pasaZona(r){
+  var z=zonasDe(r);
+  if(!z) return false;
+  if(!z.length) return F.zona.indexOf(SIN_ZONA)>=0;
+  return z.some(function(x){return !!ZTIPO[x.t]&&F.zona.indexOf(ZTIPO[x.t][0])>=0;});
+}
+function zonasH(r){
+  var z=zonasDe(r), gris='<div style="font-size:10px;color:#6b7f96;margin-bottom:8px;">';
+  if(!z) return gris+'No disponible</div>';
+  if(!z.length) return gris+SIN_ZONA+' (no equivale a apta)<br>Consultado '+esc(ZONAS.consultado)+'</div>';
+  return z.map(function(x){
+    var fuerte=x.t==='arqueologica'||x.t==='anp', tipo=ZTIPO[x.t]?ZTIPO[x.t][1]:x.t;
+    return '<div style="font-size:10px;margin-bottom:5px;max-width:260px;"><b>'+esc(tipo)+'</b>: '+esc(x.n)+(x.c?' · '+esc(x.c):'')+
+      '<br><span style="font-weight:700;color:'+(fuerte?'#c0392b':'#c87a00')+';">'+(fuerte?'Posible impedimento (D.L. 1336, art. 4)':'Requiere revisión')+'</span></div>';
+  }).join('')+gris+'Consultado '+esc(ZONAS.consultado)+'</div>';
+}
+
 function iqfGo(btn){
   var ruc=btn.dataset.ruc;
   try{navigator.clipboard.writeText(ruc).catch(function(){});}catch(e){}
@@ -666,6 +711,7 @@ function applyAll(){
     if(F.macro.length && F.macro.indexOf(D.macro[r[9]])<0)         return false;
     if(F.ssco.length && F.ssco.indexOf(sscoOf(r)[0])<0)            return false;
     if(F.iqf.length && F.iqf.indexOf(iqfOf(r)[0])<0)               return false;
+    if(F.zona.length && !pasaZona(r))                              return false;
     if(q){
       var hit=[r[0],r[1],D.depto[r[3]],D.prov[r[5]],D.dist[r[4]]].some(function(s){
         return s.toLowerCase().indexOf(q)>=0;
@@ -862,6 +908,7 @@ function ppH(r){
     '<div class="pi-sc">IQF</div>'+
     '<div style="font-size:10px;margin-bottom:8px;"><span style="color:'+IQFCOL[iq[0]]+';font-weight:700;">'+iq[0]+'</span>'+(iq[2]?' \u00b7 '+iq[2]+(iq[1]?' ('+iq[1]+')':''):iq[1]?' \u00b7 consultado '+iq[1]:'')+
     ' <button class="cm-btn" data-ruc="'+esc(r[0])+'" onclick="iqfGo(this)">Consultar IQF en SUNAT</button></div>'+
+    '<div class="pi-sc">Zonas sensibles</div>'+zonasH(r)+
     '<div class="pi-sc">Permisos sectoriales</div>'+
     '<div class="pi-b">'+
     '<span class="pi-bg '+bgcls(D.ana[r[10]])+'">ANA: '+D.ana[r[10]]+'</span> '+
@@ -895,9 +942,43 @@ var LYRS={
   topo:new MM.TileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{maxZoom:17})
 };
 function setLyr(name,btn){
-  lmap.removeLayer(LYRS[curLyr]); lmap.addLayer(LYRS[name]); curLyr=name;
+  lmap.removeLayer(LYRS[curLyr]); lmap._layers.unshift(LYRS[name]); lmap.redraw(); curLyr=name;
   ['sat','osm','topo'].forEach(function(id){document.getElementById('ly-'+id).classList.remove('active');});
   btn.classList.add('active');
+}
+
+/* ── ZONAS SENSIBLES: una sola imagen de INGEMMET por vista (sin CORS: solo como <img>) ── */
+var ZURL='https://geocatmin.ingemmet.gob.pe/arcgis/rest/services/SERV_AREA_RESERVADA/MapServer/export';
+var zcapa={visible:true,ids:'',vista:'',img:null,seq:0,t:null,
+  draw:function(ctx,ox,oy,z,w,h){
+    var vista=[z,Math.round(ox),Math.round(oy),Math.round(w),Math.round(h),this.ids].join(), self=this;
+    if(vista!==this.vista){
+      this.vista=vista; this.seq++; clearTimeout(this.t);
+      this.t=setTimeout(function(){self.pedir(ox,oy,z,w,h);},600);
+    }
+    var i=this.img; if(!i) return;
+    var f=Math.pow(2,z-i.z);
+    ctx.save(); ctx.globalAlpha=0.75; ctx.drawImage(i.el,i.x*f-ox,i.y*f-oy,i.w*f,i.h*f); ctx.restore();
+  },
+  pedir:function(ox,oy,z,w,h){
+    var self=this, seq=this.seq, C=2*Math.PI*6378137, m=C/(256*Math.pow(2,z)), el=new Image();
+    var bbox=[ox*m-C/2, C/2-(oy+h)*m, (ox+w)*m-C/2, C/2-oy*m];
+    showZona('\u23f3 Cargando zonas (INGEMMET)\u2026');
+    el.onload=function(){if(seq!==self.seq)return; self.img={el:el,x:ox,y:oy,z:z,w:w,h:h}; showZona(''); lmap.redraw();};
+    el.onerror=function(){if(seq!==self.seq)return; self.img=null; showZona('\u26a0 No se pudo cargar la capa de zonas: el mapa no las está mostrando'); lmap.redraw();};
+    el.src=ZURL+'?bbox='+bbox.join(',')+'&bboxSR=3857&imageSR=3857&size='+Math.round(w)+','+Math.round(h)+
+      '&format=png32&transparent=true&layers=show:'+this.ids+'&f=image';
+  }
+};
+function showZona(msg){
+  var el=document.getElementById('zstatus'); el.textContent=msg; el.style.display=msg?'block':'none';
+}
+function toggleZonas(){
+  zcapa.ids=Array.prototype.map.call(document.querySelectorAll('.zcapa:checked'),function(c){return c.value;}).join(',');
+  zcapa.img=null; zcapa.vista=''; zcapa.seq++; clearTimeout(zcapa.t); showZona('');
+  lmap.removeLayer(zcapa); if(zcapa.ids) lmap.addLayer(zcapa);
+  document.getElementById('zcred').style.display=zcapa.ids?'block':'none';
+  lmap.redraw();
 }
 
 /* ── CATASTRO ── */
@@ -961,12 +1042,14 @@ window.addEventListener('load',function(){
     mkChips('ch-macro','macro',D.macro);
     mkChips('ch-ssco','ssco',['En SSCO','No figura','Sin RUC'],SSCOCOL);
     mkChips('ch-iqf','iqf',['Inscrito','No inscrito','Sin consultar'],IQFCOL);
+    mkChips('ch-zona','zona',Object.keys(ZCHIPS),ZCHIPS);
     var mc0={};ALL.forEach(function(r){var k=D.depto[r[3]];mc0[k]=(mc0[k]||0)+1;});
     var t8=Object.entries(mc0).sort(function(a,b){return b[1]-a[1];}).slice(0,8);
     ch1=new MM.BarChart('chart1',t8.map(function(e){return e[0].slice(0,7);}),t8.map(function(e){return e[1];}),t8.map(function(e){return MCOL[e[0]]||'#6b7f96';}));
     ch2=new MM.BarChart('chart2',['EVAL.','APRO.','PRES.','S/EST.','JURÍD.','NATUR.'],[2278,28,15,197,1366,1154],['#c87a00','#1a7a40','#1a4f9c','#6b7f96','#7b3fbf','#0e7490']);
     updateStats(); renderList(); buildMarkers(ALL);
     fetch('ssco.json').then(function(x){return x.json();}).then(function(j){if(j&&j.sujetos){SSCO=j;applyAll();}}).catch(function(){});
+    fetch('zonas.json').then(function(x){return x.json();}).then(function(j){if(j&&j.puntos){ZONAS=j;applyAll();}}).catch(function(){});
     fetch('iqf.json').then(function(x){return x.json();}).then(function(j){IQF=(j&&j.plantas)||{};applyAll();}).catch(function(){});
   });
 });
